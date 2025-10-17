@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Racing - Book Your Tickets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(230, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #e60000, #ff4d4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e60000;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(230, 0, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(230, 0, 0, 0.15) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #e60000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: #ccc;
+        }
+
+        .cta-button {
+            padding: 18px 50px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #e60000, #ff0000);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(230, 0, 0, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(230, 0, 0, 0.6);
+        }
+
+        .races {
+            padding: 100px 50px;
+            background: #0a0a0a;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, #fff, #e60000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .race-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .race-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a0000 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(230, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .race-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(230, 0, 0, 0.3);
+        }
+
+        .race-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #e60000, #ff4d4d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .race-info {
+            padding: 30px;
+        }
+
+        .race-info h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .race-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #aaa;
+        }
+
+        .race-details span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price {
+            font-size: 32px;
+            color: #e60000;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .book-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #e60000, #ff0000);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .book-button:hover {
+            background: linear-gradient(45deg, #ff0000, #ff4d4d);
+            transform: scale(1.05);
+        }
+
+        .features {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #1a0000 0%, #0a0a0a 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(230, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(230, 0, 0, 0.1);
+            transform: scale(1.05);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #e60000;
+        }
+
+        .feature-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a0000 100%);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #e60000;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            color: #e60000;
+            font-size: 28px;
+        }
+
+        .close {
+            font-size: 36px;
+            cursor: pointer;
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #e60000;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(230, 0, 0, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e60000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .races, .features {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">F1 RACING</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#races">Races</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Feel the Speed</h1>
+            <p>Book Your Ultimate Formula 1 Experience</p>
+            <button class="cta-button" onclick="scrollToRaces()">Explore Races</button>
+        </div>
+    </section>
+
+    <section class="races" id="races">
+        <h2 class="section-title">Upcoming Races</h2>
+        <div class="race-grid">
+            <div class="race-card">
+                <div class="race-image">🏁</div>
+                <div class="race-info">
+                    <h3>Monaco Grand Prix</h3>
+                    <div class="race-details">
+                        <span>📍 Monte Carlo, Monaco</span>
+                        <span>📅 May 25, 2025</span>
+                        <span>⏰ Race starts at 3:00 PM</span>
+                    </div>
+                    <div class="price">From $899</div>
+                    <button class="book-button" onclick="openModal('Monaco Grand Prix', '$899')">Book Now</button>
+                </div>
+            </div>
+
+            <div class="race-card">
+                <div class="race-image">🏎️</div>
+                <div class="race-info">
+                    <h3>British Grand Prix</h3>
+                    <div class="race-details">
+                        <span>📍 Silverstone, UK</span>
+                        <span>📅 July 6, 2025</span>
+                        <span>⏰ Race starts at 2:00 PM</span>
+                    </div>
+                    <div class="price">From $649</div>
+                    <button class="book-button" onclick="openModal('British Grand Prix', '$649')">Book Now</button>
+                </div>
+            </div>
+
+            <div class="race-card">
+                <div class="race-image">🏆</div>
+                <div class="race-info">
+                    <h3>Italian Grand Prix</h3>
+                    <div class="race-details">
+                        <span>📍 Monza, Italy</span>
+                        <span>📅 September 7, 2025</span>
+                        <span>⏰ Race starts at 3:00 PM</span>
+                    </div>
+                    <div class="price">From $749</div>
+                    <button class="book-button" onclick="openModal('Italian Grand Prix', '$749')">Book Now</button>
+                </div>
+            </div>
+
+            <div class="race-card">
+                <div class="race-image">🌟</div>
+                <div class="race-info">
+                    <h3>Singapore Grand Prix</h3>
+                    <div class="race-details">
+                        <span>📍 Marina Bay, Singapore</span>
+                        <span>📅 September 21, 2025</span>
+                        <span>⏰ Race starts at 8:00 PM</span>
+                    </div>
+                    <div class="price">From $799</div>
+                    <button class="book-button" onclick="openModal('Singapore Grand Prix', '$799')">Book Now</button>
+                </div>
+            </div>
+
+            <div class="race-card">
+                <div class="race-image">🔥</div>
+                <div class="race-info">
+                    <h3>Japanese Grand Prix</h3>
+                    <div class="race-details">
+                        <span>📍 Suzuka, Japan</span>
+                        <span>📅 October 5, 2025</span>
+                        <span>⏰ Race starts at 2:00 PM</span>
+                    </div>
+                    <div class="price">From $699</div>
+                    <button class="book-button" onclick="openModal('Japanese Grand Prix', '$699')">Book Now</button>
+                </div>
+            </div>
+
+            <div class="race-card">
+                <div class="race-image">⚡</div>
+                <div class="race-info">
+                    <h3>Abu Dhabi Grand Prix</h3>
+                    <div class="race-details">
+                        <span>📍 Yas Marina, UAE</span>
+                        <span>📅 November 23, 2025</span>
+                        <span>⏰ Race starts at 5:00 PM</span>
+                    </div>
+                    <div class="price">From $849</div>
+                    <button class="book-button" onclick="openModal('Abu Dhabi Grand Prix', '$849')">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2 class="section-title">Why Book With Us</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎟️</div>
+                <h3>Best Prices</h3>
+                <p>Guaranteed lowest prices for all F1 races worldwide</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Booking</h3>
+                <p>Book your tickets instantly with immediate confirmation</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Prime Seats</h3>
+                <p>Access to the best viewing locations at every circuit</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Secure Payment</h3>
+                <p>100% secure transactions with multiple payment options</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Your Tickets</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Race</label>
+                    <input type="text" id="raceName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Number of Tickets</label>
+                    <select required>
+                        <option value="1">1 Ticket</option>
+                        <option value="2">2 Tickets</option>
+                        <option value="3">3 Tickets</option>
+                        <option value="4">4 Tickets</option>
+                        <option value="5">5+ Tickets</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ticket Type</label>
+                    <select required>
+                        <option value="general">General Admission</option>
+                        <option value="grandstand">Grandstand</option>
+                        <option value="vip">VIP Experience</option>
+                        <option value="hospitality">Hospitality Package</option>
+                    </select>
+                </div>
+                <button type="submit" class="book-button">Complete Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>&copy; 2025 F1 Racing Tickets. All rights reserved. | Contact: info@f1racing.com</p>
+    </footer>
+
+    <script>
+        function scrollToRaces() {
+            document.getElementById('races').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openModal(raceName, price) {
+            document.getElementById('raceName').value = raceName + ' - ' + price;
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Booking successful! Check your email for confirmation.');
+            closeModal();
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.race-card, .feature-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            entry.target.style.transition = 'opacity 0.6s, transform 0.6s';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => observer.observe(card));
+        });
+    </script>
+</body>
+</html>
